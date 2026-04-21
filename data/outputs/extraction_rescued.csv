@@ -1,0 +1,23 @@
+ticker,accession,fix_used,section_chars,cyber_chars,cyber_sentences,first_cyber
+ALK,0000766421-10-000009,fix_b_anchor,20362,583,4,security breach could require that we expend significant additional resources re
+ATRC,0001323885-19-000009,fix_b_anchor,114781,1694,11,"If our information technology systems do not effectively and securely collect, s"
+ATRC,0001323885-21-000011,fix_a_relaxed_rf,280921,1361,7,"If our information technology systems do not effectively and securely collect, s"
+WFC,0000950123-11-018541,fix_a_relaxed_rf_no_cyber,2894,0,0,
+WFC,0000950123-10-017877,fix_a_relaxed_rf_no_cyber,3560,0,0,
+PRI,0001564590-17-002594,fix_b_anchor,79351,5781,23,If a sales representative or employee intentionally or unintentionally discloses
+PRI,0001564590-15-001024,fix_b_anchor,75685,4964,20,"It is possible that a sales representative or employee could, intentionally or u"
+PRI,0001564590-16-013368,fix_b_anchor,76455,5459,23,"It is possible that a sales representative or employee could, intentionally or u"
+TRIP,0000950170-25-023736,fix_a_relaxed_rf,101076,12014,49,"Managing a remote and independent work force can give rise to cybersecurity, leg"
+TRIP,0001193125-26-051281,fix_a_relaxed_rf,99745,13880,63,"Managing a remote and independent work force can give rise to cybersecurity, leg"
+TRIP,0000950170-24-016553,fix_a_relaxed_rf,88784,12313,52,"Managing a remote and independent work force can give rise to cybersecurity, leg"
+TFC,0001193125-10-042975,fix_a_relaxed_rf,89960,1575,10,"BB&T faces systems failure risks as well as security risks, including “hacking” "
+TFIN,0001564590-17-001766,fix_b_anchor,120691,2164,11,A breach of our security that results in unauthorized access to our data could e
+TFIN,0001564590-18-001945,fix_b_anchor,104019,2164,11,A breach of our security that results in unauthorized access to our data could e
+TFIN,0001564590-16-013584,fix_b_anchor,124497,2380,11,A breach of our security that results in unauthorized access to our data could e
+TFIN,0001564590-19-002702,fix_b_anchor,98353,2164,11,A breach of our security that results in unauthorized access to our data could e
+SGMO,0001564590-17-002900,fix_b_anchor_no_cyber,65240,0,0,
+GKOS,0001193125-26-061944,fix_a_relaxed_rf,367061,18778,74,"Cybersecurity incidents, service interruptions, or data loss could materially di"
+FDX,0001564590-18-016877,fix_a_relaxed_rf,328183,21715,123,Our operating results declined in 2018 as a result of the NotPetya cyberattack a
+ELMD,0000897101-14-001338,fix_a_relaxed_rf_no_cyber,47313,0,0,
+ELMD,0000897101-13-001368,fix_a_relaxed_rf_no_cyber,52234,0,0,
+PBYI,0001564590-18-005152,fix_b_anchor,122432,2798,12,"We rely significantly on information technology and any failure, inadequacy, int"

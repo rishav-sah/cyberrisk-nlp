@@ -1,0 +1,200 @@
+# ============================================================
+# Florackis et al. (2023) Keyword Lists
+# Source: Appendix A, Tables pp.50-51 of NBER Working Paper
+# ============================================================
+
+# -----------------------------------------------------------------
+# 1. DIRECT CYBERSECURITY KEYWORDS
+# Each tuple: (keyword_stem, [relevant_hits], [irrelevant_hits])
+# Algorithm: case-insensitive prefix match on keyword stem.
+# A sentence matches if keyword is found AND (if relevant_hits
+# provided) at least one relevant hit is present AND no
+# irrelevant hit is present.
+# -----------------------------------------------------------------
+
+DIRECT_KEYWORDS_UNCONDITIONAL = [
+    # These fire without requiring an additional relevant hit
+    "hacker",
+    "hacking",
+    "social engineering",
+    "denial of service",
+    "denial-of-service",
+    "phishing",
+    "cyberattack",
+    "cyberattacks",
+    "cyber risk",
+    "cyber security",
+    "cybersecurity",
+    "cyber intrusion",
+    "unauthorized access",
+    "breach in security",
+    "security breach",
+]
+
+# Conditional direct keywords: (stem, required_co_terms, excluded_terms)
+DIRECT_KEYWORDS_CONDITIONAL = [
+    (
+        "attack",
+        ["cyber", "network", "system", "product", "service", "datacenter", "infrastructure"],
+        ["terror", "war", "contraband", "bomb"],
+    ),
+    (
+        "threat",
+        ["cyber", "network", "system", "product", "service", "datacenter", "infrastructure"],
+        ["terror", "simulator", "disease", "legal action", "competitive", "competitor",
+         "substitute", "patent", "nuclear", "life", "threaten", "threatened"],
+    ),
+    (
+        "computer",       # "computer" and "information system"
+        ["malware", "virus", "viruses", "intrusion"],
+        [],
+    ),
+    (
+        "information system",
+        ["malware", "virus", "viruses", "intrusion"],
+        [],
+    ),
+    (
+        "malicious",
+        ["software", "program", "third part", "attack"],
+        ["fire", "product sale", "warranty claim"],
+    ),
+    (
+        "breache",        # prefix catches "breaches", "breached"
+        [],
+        ["fiduciary duty", "fiduciary duties", "covenant", "credit",
+         "agreement", "warranty", "warranties", "obligation",
+         "regulation", "contract", "resolution"],
+    ),
+]
+
+# -----------------------------------------------------------------
+# 2. INDIRECT CYBERSECURITY KEYWORDS
+# Applied to the 10 sentences FOLLOWING a direct keyword hit
+# (stop earlier if a bold/italic title sentence is found).
+# Each tuple: (keyword_stem, [required_co_terms])
+# -----------------------------------------------------------------
+
+# 2.1 Company business
+INDIRECT_COMPANY_BUSINESS = [
+    ("company",          ["business", "operation", "service"]),
+    ("regular course",   ["business", "operation", "service"]),
+    ("technolog",        ["computer", "information", "communication",
+                          "proprietary", "infrastructure", "reliance",
+                          "digital", "advance"]),
+    ("information",      ["network", "service", "system",
+                          "confidential", "proprietary", "account"]),
+    ("electronic",       ["network", "service", "system", "information"]),
+    ("computer",         ["system", "network", "facility"]),
+    ("telecommunication",["system", "network", "facility"]),
+    ("third-party",      ["system", "network", "facility"]),
+    ("infrastructure",   ["system", "network", "facility"]),
+    ("collect",          ["data", "information"]),
+    ("store",            ["data", "information"]),
+    ("transmit",         ["data", "information"]),
+    ("retrieve",         ["data", "information"]),
+    ("sensitive",        ["data", "information"]),
+    ("critical",         ["data", "information"]),
+    ("protection",       ["data", "information"]),   # also fires under 2.2
+    ("IT environment",   []),
+    ("IT system",        []),
+    ("operational system",[]),
+    ("communication system",[]),
+    ("critical infrastructure",[]),
+    ("security",         ["network", "product", "service", "system",
+                          "device", "data", "infrastructure", "patch",
+                          "cloud", "web", "email", "vulnerabilit",
+                          "threat", "breach", "penetrat", "bypass",
+                          "compromis", "incidence", "incident",
+                          "circumvent", "measure", "portfolio",
+                          "solution", "practice", "standard"]),
+    ("vulnerabilit",     ["network", "product", "service", "system",
+                          "device", "data", "infrastructure", "claim"]),
+]
+
+# 2.2 Internal consequences
+INDIRECT_INTERNAL_CONSEQUENCES = [
+    ("integrity",        ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("reliability",      ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("protect",          ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("protection",       ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("preventing",       ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("prevention",       ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("monitor",          ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("compromise",       ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("secure",           ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("failure",          ["network", "product", "service", "system",
+                          "data", "measure", "information"]),
+    ("gain access",      ["network", "system", "data", "datacenter"]),
+    ("access",           ["improper", "improperly"]),
+    ("accessed",         ["improper", "improperly"]),
+    ("modified",         ["improper", "improperly"]),
+    ("theft",            ["asset", "intellectual property", "data", "information"]),
+    ("misuse",           ["asset", "intellectual property", "data", "information"]),
+    ("misusing",         ["asset", "intellectual property", "data", "information"]),
+    ("modification",     ["asset", "intellectual property", "data", "information"]),
+    ("destruction",      ["asset", "intellectual property", "data", "information"]),
+    ("lost",             ["asset", "intellectual property", "data", "information"]),
+    ("loss",             ["asset", "intellectual property", "data", "information"]),
+    ("stolen",           ["asset", "intellectual property", "data", "information"]),
+    ("steal",            ["asset", "intellectual property", "data", "information"]),
+    ("disclose",         ["asset", "intellectual property", "data", "information"]),
+    ("publicly disclosed",["asset", "intellectual property", "data", "information"]),
+    ("investigate",      ["network", "product", "service", "system",
+                          "data", "measure", "effort"]),
+    ("remediate",        ["network", "product", "service", "system",
+                          "data", "measure", "effort"]),
+    ("remediation",      ["network", "product", "service", "system",
+                          "data", "measure", "effort"]),
+    ("recover",          ["network", "product", "service", "system",
+                          "data", "measure", "effort"]),
+    ("repair",           ["network", "product", "service", "system",
+                          "data", "measure", "effort"]),
+    ("replace",          ["network", "product", "service", "system",
+                          "data", "measure", "effort"]),
+    ("interruption",     ["network", "service", "system"]),
+    ("disruption",       ["network", "service", "system"]),
+    ("delay",            ["network", "service", "system"]),
+    ("degrade the user experience", []),
+    ("invasion",         []),
+    ("user name",        []),
+    ("password",         []),
+    ("break-in",         []),
+    ("terminated agreement",[]),
+]
+
+# 2.3 Legal consequences
+INDIRECT_LEGAL_CONSEQUENCES = [
+    ("legal",            ["claim", "action", "challenge", "liability"]),
+    ("legislative",      ["action"]),
+    ("regulatory",       ["action", "investigation", "agency"]),
+    ("liability",        ["claim"]),
+    ("lawsuit",          []),
+    ("litigation",       []),
+]
+
+# 2.4 Economic consequences
+INDIRECT_ECONOMIC_CONSEQUENCES = [
+    ("business",         ["adversely", "material", "harm", "disruptive", "negative"]),
+    ("operation",        ["disrupt"]),
+    ("service",          ["disrupt"]),
+    ("revenue",          ["reduce", "adversely", "loss", "lose"]),
+    ("cost",             ["increase", "increasing", "remedy"]),
+    ("operating result", ["harm", "diminish", "reduce"]),
+    ("operating margin", ["harm", "diminish", "reduce"]),
+    ("earning",          ["reduce", "adversely"]),
+    ("financial",        ["harm", "diminish", "adversely", "material",
+                          "damage", "negative"]),
+    ("competitive position",["harm", "diminish"]),
+    ("reputation",       ["harm", "damage", "loss", "adverse"]),
+    ("brand",            ["harm", "damage"]),
+]
